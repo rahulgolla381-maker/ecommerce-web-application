@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Shopping Cart - ShopEase{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4 text-dark font-weight-bold"><i class="fa-solid fa-cart-shopping me-2 text-warning"></i>Your Shopping Cart</h1>
+
+{% if cart_items %}
+    <div class="row">
+        <!-- Cart Items List Table -->
+        <div class="col-lg-8 mb-4">
+            <div class="card shadow-sm border bg-white p-3">
+                <div class="table-responsive">
+                    <table class="table table-hover cart-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">Product</th>
+                                <th scope="col">Price</th>
+                                <th scope="col" style="width: 150px;">Quantity</th>
+                                <th scope="col">Subtotal</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in cart_items %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="{{ item.product.image_url }}" alt="{{ item.product.name }}" class="cart-thumbnail me-3 img-thumbnail" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=500&auto=format&fit=crop&q=60';">
+                                            <div>
+                                                <a href="{{ url_for('main.product_detail', product_id=item.product.id) }}" class="text-decoration-none text-dark font-weight-bold">
+                                                    {{ item.product.name }}
+                                                </a>
+                                                <div class="text-muted small">{{ item.product.category }}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>${{ "%.2f"|format(item.product.price) }}</td>
+                                    <td>
+                                        <!-- Update Quantity Form -->
+                                        <form action="{{ url_for('main.cart_update', product_id=item.product.id) }}" method="POST" class="d-flex align-items-center">
+                                            <input type="number" name="quantity" class="form-control form-control-sm me-2" value="{{ item.quantity }}" min="1" style="width: 65px;" required>
+                                            <button type="submit" class="btn btn-outline-secondary btn-sm" title="Update Quantity">
+                                                <i class="fa-solid fa-rotate"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                    <td class="font-weight-bold text-dark">${{ "%.2f"|format(item.subtotal) }}</td>
+                                    <td>
+                                        <!-- Remove Item Link -->
+                                        <a href="{{ url_for('main.cart_remove', product_id=item.product.id) }}" class="btn btn-outline-danger btn-sm" title="Remove Item">
+                                            <i class="fa-solid fa-trash-can"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary & Checkout Sidebar -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm border bg-white p-4">
+                <h4 class="card-title text-primary border-bottom pb-2 mb-3" style="color: var(--primary-color) !important;">
+                    Order Summary
+                </h4>
+                
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Subtotal</span>
+                    <span class="text-dark">${{ "%.2f"|format(total_amount) }}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="text-muted">Shipping</span>
+                    <span class="text-success font-weight-bold">FREE</span>
+                </div>
+                
+                <hr>
+                
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <span class="h5 mb-0 text-dark font-weight-bold">Total Amount</span>
+                    <span class="h4 mb-0 text-warning font-weight-bold">${{ "%.2f"|format(total_amount) }}</span>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('main.checkout') }}" class="btn btn-warning py-2 font-weight-bold">
+                        <i class="fa-solid fa-credit-card me-2"></i>Proceed to Checkout
+                    </a>
+                    <a href="{{ url_for('main.products') }}" class="btn btn-outline-secondary py-2">
+                        <i class="fa-solid fa-store me-2"></i>Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <!-- Cart Empty State -->
+    <div class="text-center py-5 bg-white rounded shadow-sm border">
+        <i class="fa-solid fa-cart-flatbed fa-4x text-muted mb-3"></i>
+        <h3>Your Shopping Cart is Empty</h3>
+        <p class="text-muted">Add some exciting items to your cart from our shop catalog.</p>
+        <a href="{{ url_for('main.products') }}" class="btn btn-primary mt-3 px-4 py-2">
+            <i class="fa-solid fa-store me-2"></i>Go to Shop
+        </a>
+    </div>
+{% endif %}
+{% endblock %}

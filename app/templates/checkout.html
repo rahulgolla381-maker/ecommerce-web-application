@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout - ShopEase{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4 text-dark font-weight-bold"><i class="fa-solid fa-credit-card me-2 text-warning"></i>Checkout</h1>
+
+<div class="row">
+    <!-- Billing Details & Checkout Form -->
+    <div class="col-lg-7 mb-4">
+        <div class="card shadow-sm border bg-white p-4">
+            <h4 class="card-title text-primary border-bottom pb-2 mb-4" style="color: var(--primary-color) !important;">
+                Customer Details
+            </h4>
+            
+            <form action="{{ url_for('main.checkout') }}" method="POST">
+                <!-- Customer Name -->
+                <div class="mb-3">
+                    <label for="name" class="form-label text-dark font-weight-bold">Full Name</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="fa-solid fa-user text-secondary"></i></span>
+                        <input type="text" name="name" id="name" class="form-control" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-text text-muted">Enter your first and last name for delivery.</div>
+                </div>
+
+                <!-- Customer Email -->
+                <div class="mb-4">
+                    <label for="email" class="form-label text-dark font-weight-bold">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="fa-solid fa-envelope text-secondary"></i></span>
+                        <input type="email" name="email" id="email" class="form-control" placeholder="john.doe@example.com" required>
+                    </div>
+                    <div class="form-text text-muted">We will send your order confirmation details here.</div>
+                </div>
+
+                <hr class="my-4">
+
+                <!-- Alert of simplicity -->
+                <div class="alert alert-info py-2 px-3 small border-0 mb-4">
+                    <i class="fa-solid fa-info-circle me-1"></i>
+                    <strong>Simplicity Note:</strong> No payment details are required! Submitting this form creates a simulated transaction inside our SQLite database.
+                </div>
+
+                <!-- Action Button -->
+                <button type="submit" class="btn btn-warning btn-lg w-100 font-weight-bold">
+                    <i class="fa-solid fa-bag-shopping me-2"></i>Place Order & Save Transaction
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Review Items Panel -->
+    <div class="col-lg-5">
+        <div class="card shadow-sm border bg-white p-4">
+            <h4 class="card-title text-primary border-bottom pb-2 mb-3" style="color: var(--primary-color) !important;">
+                Order Summary
+            </h4>
+            
+            <div class="overflow-auto mb-3" style="max-height: 250px;">
+                {% for item in cart_items %}
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex align-items-center">
+                            <img src="{{ item.product.image_url }}" alt="{{ item.product.name }}" class="img-thumbnail me-2" style="width: 50px; height: 50px; object-fit: cover;" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=500&auto=format&fit=crop&q=60';">
+                            <div>
+                                <h6 class="mb-0 text-dark small font-weight-bold text-truncate" style="max-width: 180px;">{{ item.product.name }}</h6>
+                                <span class="text-muted small">Qty: {{ item.quantity }}</span>
+                            </div>
+                        </div>
+                        <span class="text-dark small font-weight-bold">${{ "%.2f"|format(item.subtotal) }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <hr>
+            
+            <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted">Subtotal</span>
+                <span class="text-dark font-weight-bold">${{ "%.2f"|format(total_amount) }}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+                <span class="text-muted">Shipping</span>
+                <span class="text-success font-weight-bold">FREE</span>
+            </div>
+            
+            <hr>
+            
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="h5 mb-0 text-dark font-weight-bold">Total Cost</span>
+                <span class="h4 mb-0 text-warning font-weight-bold">${{ "%.2f"|format(total_amount) }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

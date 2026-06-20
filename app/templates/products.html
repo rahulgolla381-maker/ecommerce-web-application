@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Shop Catalog - ShopEase{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Sidebar: Categories Filter -->
+    <div class="col-lg-3 mb-4">
+        <div class="card shadow-sm border border-light bg-white p-3">
+            <h5 class="card-title border-bottom pb-2 mb-3 text-primary" style="color: var(--primary-color) !important;">
+                <i class="fa-solid fa-filter me-2"></i>Categories
+            </h5>
+            <div class="list-group category-list-group">
+                <a href="{{ url_for('main.products', search=search_query or '') }}" 
+                   class="list-group-item list-group-item-action {% if not selected_category %}active{% endif %}">
+                    All Categories
+                </a>
+                {% for category in all_categories %}
+                    <a href="{{ url_for('main.products', category=category, search=search_query or '') }}" 
+                       class="list-group-item list-group-item-action {% if selected_category == category %}active{% endif %}">
+                        {{ category }}
+                    </a>
+                {% endfor %}
+            </div>
+            
+            {% if selected_category or search_query %}
+                <hr>
+                <a href="{{ url_for('main.products') }}" class="btn btn-outline-danger btn-sm w-100">
+                    <i class="fa-solid fa-xmark me-2"></i>Clear Filters
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Main Content: Product Grid -->
+    <div class="col-lg-9">
+        <!-- Search & Filter Summary -->
+        <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 rounded shadow-sm border">
+            <div>
+                <h4 class="mb-0 text-dark">
+                    {% if selected_category %}
+                        Category: <span class="text-primary">{{ selected_category }}</span>
+                    {% elif search_query %}
+                        Search results for: <span class="text-warning">"{{ search_query }}"</span>
+                    {% else %}
+                        All Products Catalog
+                    {% endif %}
+                </h4>
+                <p class="text-muted mb-0 small">{{ products|length }} items found</p>
+            </div>
+            <div class="d-none d-md-block">
+                <!-- Short Info badge -->
+                <span class="badge bg-secondary p-2"><i class="fa-solid fa-truck-fast me-1"></i> Fast Delivery</span>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        {% if products %}
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                {% for product in products %}
+                    <div class="col">
+                        <div class="product-card">
+                            <div class="product-image-container">
+                                <span class="product-category-tag">{{ product.category }}</span>
+                                <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=500&auto=format&fit=crop&q=60';">
+                            </div>
+                            <div class="product-details">
+                                <a href="{{ url_for('main.product_detail', product_id=product.id) }}" class="product-title text-truncate">
+                                    {{ product.name }}
+                                </a>
+                                <p class="text-muted small text-truncate mb-3">{{ product.description or 'No description available.' }}</p>
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+                                    <span class="product-price">${{ "%.2f"|format(product.price) }}</span>
+                                    <a href="{{ url_for('main.product_detail', product_id=product.id) }}" class="btn btn-sm btn-primary">
+                                        View Details
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <!-- Empty state -->
+            <div class="text-center py-5 bg-white rounded shadow-sm border mt-3">
+                <i class="fa-solid fa-magnifying-glass fa-3x text-muted mb-3"></i>
+                <h5>No Products Match Your Criteria</h5>
+                <p class="text-muted">Try adjusting your filters, search term, or browsing all categories.</p>
+                <a href="{{ url_for('main.products') }}" class="btn btn-primary btn-sm mt-2">Reset Browse</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

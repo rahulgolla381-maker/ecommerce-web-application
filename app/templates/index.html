@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome to ShopEase - Modern E-Commerce{% endblock %}
+
+{% block content %}
+<!-- Hero Welcome Banner -->
+<div class="hero-banner text-center text-md-start">
+    <div class="row align-items-center">
+        <div class="col-md-7">
+            <h1 class="display-4 mb-3">Discover the Best Deals at <span>ShopEase</span></h1>
+            <p class="lead mb-4">Shop the latest trends in Electronics, Clothing, Home goods, and Books. Free shipping on selected orders, and secure databases keep track of all transactions.</p>
+            <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-md-start">
+                <a href="{{ url_for('main.products') }}" class="btn btn-warning btn-lg px-4 py-2">
+                    <i class="fa-solid fa-store me-2"></i> Browse Catalog
+                </a>
+                <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline-light btn-lg px-4 py-2">
+                    <i class="fa-solid fa-chart-line me-2"></i> Admin Dashboard
+                </a>
+            </div>
+        </div>
+        <div class="col-md-5 d-none d-md-block text-center">
+            <i class="fa-solid fa-bag-shopping fa-10x text-warning opacity-75"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Categories Grid -->
+<div class="my-5">
+    <h2 class="text-center mb-4 font-weight-bold" style="color: var(--primary-color);">Browse Categories</h2>
+    <div class="row g-4">
+        <!-- Category: Electronics -->
+        <div class="col-6 col-md-3">
+            <a href="{{ url_for('main.products', category='Electronics') }}" class="text-decoration-none">
+                <div class="card bg-white text-center border-0 shadow-sm p-4 h-100 transition-all hover-translate" style="border-bottom: 4px solid var(--primary-color) !important;">
+                    <div class="mb-3 text-primary">
+                        <i class="fa-solid fa-laptop fa-3x text-primary" style="color: var(--primary-color) !important;"></i>
+                    </div>
+                    <h5 class="card-title text-dark mb-0">Electronics</h5>
+                </div>
+            </a>
+        </div>
+        <!-- Category: Clothing -->
+        <div class="col-6 col-md-3">
+            <a href="{{ url_for('main.products', category='Clothing') }}" class="text-decoration-none">
+                <div class="card bg-white text-center border-0 shadow-sm p-4 h-100 transition-all hover-translate" style="border-bottom: 4px solid var(--accent-color) !important;">
+                    <div class="mb-3 text-warning">
+                        <i class="fa-solid fa-shirt fa-3x text-warning" style="color: var(--accent-color) !important;"></i>
+                    </div>
+                    <h5 class="card-title text-dark mb-0">Clothing</h5>
+                </div>
+            </a>
+        </div>
+        <!-- Category: Home & Kitchen -->
+        <div class="col-6 col-md-3">
+            <a href="{{ url_for('main.products', category='Home & Kitchen') }}" class="text-decoration-none">
+                <div class="card bg-white text-center border-0 shadow-sm p-4 h-100 transition-all hover-translate" style="border-bottom: 4px solid #20c997 !important;">
+                    <div class="mb-3 text-success">
+                        <i class="fa-solid fa-couch fa-3x text-success" style="color: #20c997 !important;"></i>
+                    </div>
+                    <h5 class="card-title text-dark mb-0">Home & Kitchen</h5>
+                </div>
+            </a>
+        </div>
+        <!-- Category: Books -->
+        <div class="col-6 col-md-3">
+            <a href="{{ url_for('main.products', category='Books') }}" class="text-decoration-none">
+                <div class="card bg-white text-center border-0 shadow-sm p-4 h-100 transition-all hover-translate" style="border-bottom: 4px solid #6f42c1 !important;">
+                    <div class="mb-3 text-info">
+                        <i class="fa-solid fa-book fa-3x text-info" style="color: #6f42c1 !important;"></i>
+                    </div>
+                    <h5 class="card-title text-dark mb-0">Books</h5>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Featured Products Section -->
+<div class="my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0 font-weight-bold" style="color: var(--primary-color);">Featured Products</h2>
+        <a href="{{ url_for('main.products') }}" class="btn btn-outline-primary btn-sm">
+            View All <i class="fa-solid fa-arrow-right ms-1"></i>
+        </a>
+    </div>
+
+    {% if featured_products %}
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
+            {% for product in featured_products %}
+                <div class="col">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <span class="product-category-tag">{{ product.category }}</span>
+                            <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=500&auto=format&fit=crop&q=60';">
+                        </div>
+                        <div class="product-details">
+                            <a href="{{ url_for('main.product_detail', product_id=product.id) }}" class="product-title text-truncate">
+                                {{ product.name }}
+                            </a>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="product-price">${{ "%.2f"|format(product.price) }}</span>
+                                <a href="{{ url_for('main.product_detail', product_id=product.id) }}" class="btn btn-primary btn-sm rounded-circle">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-5 bg-white rounded shadow-sm border">
+            <i class="fa-solid fa-box-open fa-3x text-muted mb-3"></i>
+            <p class="text-muted">No products found. Please seed the database first!</p>
+            <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary btn-sm">Go to Dashboard</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

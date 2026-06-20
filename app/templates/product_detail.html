@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %} {{ product.name }} - ShopEase{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}" class="text-decoration-none text-primary">Home</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('main.products') }}" class="text-decoration-none text-primary">Shop</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('main.products', category=product.category) }}" class="text-decoration-none text-primary">{{ product.category }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+    </ol>
+</nav>
+
+<div class="row bg-white rounded shadow-sm border p-4 p-md-5 mb-5">
+    <!-- Product Image -->
+    <div class="col-md-6 mb-4 mb-md-0">
+        <img src="{{ product.image_url }}" alt="{{ product.name }}" class="detail-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=500&auto=format&fit=crop&q=60';">
+    </div>
+
+    <!-- Product Purchase Options & Details -->
+    <div class="col-md-6 d-flex flex-column justify-content-between">
+        <div>
+            <span class="badge bg-secondary mb-2">{{ product.category }}</span>
+            <h1 class="h2 text-dark font-weight-bold mb-3">{{ product.name }}</h1>
+            
+            <h3 class="product-price mb-4 font-weight-bold" style="font-size: 2rem;">${{ "%.2f"|format(product.price) }}</h3>
+            
+            <hr class="my-4">
+            
+            <h5>Description</h5>
+            <p class="text-muted leading-relaxed">{{ product.description or 'No product description available.' }}</p>
+        </div>
+
+        <div>
+            <hr class="my-4">
+            
+            <!-- Cart Adder Form -->
+            <form action="{{ url_for('main.cart_add', product_id=product.id) }}" method="POST" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="quantity" class="form-label mb-0 font-weight-bold text-dark">Quantity:</label>
+                </div>
+                <div class="col-auto" style="width: 100px;">
+                    <input type="number" name="quantity" id="quantity" class="form-control" value="1" min="1" required>
+                </div>
+                <div class="col">
+                    <button type="submit" class="btn btn-warning w-100 py-2">
+                        <i class="fa-solid fa-cart-plus me-2"></i>Add to Cart
+                    </button>
+                </div>
+            </form>
+            
+            <div class="mt-4 d-flex align-items-center text-muted">
+                <div class="me-4"><i class="fa-solid fa-shield-halved text-success me-2"></i>Secure Database Transaction</div>
+                <div><i class="fa-solid fa-truck text-primary me-2"></i>In-Stock & Ready</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Related Products -->
+{% if related_products %}
+<div class="my-5">
+    <h3 class="mb-4 text-primary" style="color: var(--primary-color) !important;">You May Also Like</h3>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
+        {% for rel in related_products %}
+            <div class="col">
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <span class="product-category-tag">{{ rel.category }}</span>
+                        <img src="{{ rel.image_url }}" alt="{{ rel.name }}" class="product-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=500&auto=format&fit=crop&q=60';">
+                    </div>
+                    <div class="product-details">
+                        <a href="{{ url_for('main.product_detail', product_id=rel.id) }}" class="product-title text-truncate">
+                            {{ rel.name }}
+                        </a>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="product-price">${{ "%.2f"|format(rel.price) }}</span>
+                            <a href="{{ url_for('main.product_detail', product_id=rel.id) }}" class="btn btn-primary btn-sm rounded-circle">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

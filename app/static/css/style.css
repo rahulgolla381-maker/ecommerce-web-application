@@ -1,0 +1,302 @@
+/* ==========================================================================
+   E-COMMERCE WEB APPLICATION STYLE SHEET
+   Theme Colors: Dark Blue, White, Light Gray
+   ========================================================================== */
+
+:root {
+    --primary-color: #0d233a;       /* Dark Blue */
+    --primary-hover: #173d63;       /* Slightly Lighter Dark Blue */
+    --accent-color: #f39c12;        /* Gold Accent (for prices, alerts, etc.) */
+    --bg-light: #f8f9fa;            /* Light Gray Page Background */
+    --bg-white: #ffffff;            /* White Card Background */
+    --text-dark: #212529;           /* Dark Slate Text */
+    --text-muted: #6c757d;          /* Gray Muted Text */
+    --border-color: #dee2e6;        /* Light Gray Borders */
+    --transition-speed: 0.3s;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+/* --- Header & Navigation Bar --- */
+.navbar {
+    background-color: var(--primary-color) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    padding: 0.8rem 1rem;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    font-size: 1.4rem;
+}
+
+.navbar-brand span {
+    color: var(--accent-color);
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: color var(--transition-speed);
+}
+
+.nav-link:hover {
+    color: var(--accent-color) !important;
+}
+
+.cart-badge {
+    font-size: 0.75rem;
+    position: relative;
+    top: -8px;
+    left: -5px;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--primary-color);
+    color: #cbd5e0;
+    padding: 2rem 0;
+    margin-top: auto;
+    font-size: 0.9rem;
+    border-top: 4px solid var(--accent-color);
+}
+
+footer a {
+    color: #cbd5e0;
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+footer a:hover {
+    color: var(--accent-color);
+}
+
+/* --- Hero Section --- */
+.hero-banner {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #1a365d 100%);
+    color: white;
+    padding: 5rem 2rem;
+    border-radius: 12px;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.hero-banner h1 {
+    font-weight: 800;
+    font-size: 3rem;
+}
+
+.hero-banner span {
+    color: var(--accent-color);
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    font-weight: 500;
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    font-weight: 500;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+/* --- Product Cards --- */
+.product-card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.product-image-container {
+    position: relative;
+    height: 220px;
+    background-color: #f1f3f5;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-speed) ease;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.05);
+}
+
+.product-category-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.product-details {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    line-height: 1.4;
+}
+
+.product-title:hover {
+    color: var(--primary-hover);
+}
+
+.product-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-top: auto;
+}
+
+/* --- Detail Page --- */
+.detail-image {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* --- Dashboard Elements --- */
+.dashboard-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform var(--transition-speed);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+}
+
+.dashboard-card .card-body {
+    padding: 1.75rem;
+}
+
+.dashboard-card .metric-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.dashboard-card .metric-title {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+}
+
+.chart-container {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    margin-bottom: 2rem;
+    height: 380px;
+}
+
+/* --- Shopping Cart Table --- */
+.cart-table th {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+}
+
+.cart-table td {
+    vertical-align: middle;
+}
+
+.cart-thumbnail {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* --- Categories Filter Sidebar --- */
+.category-list-group .list-group-item {
+    border: none;
+    padding: 0.75rem 1.25rem;
+    border-radius: 6px;
+    margin-bottom: 0.25rem;
+    transition: all var(--transition-speed);
+}
+
+.category-list-group .list-group-item.active {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+}
+
+.category-list-group .list-group-item:not(.active):hover {
+    background-color: var(--border-color);
+    color: var(--primary-color);
+}
+
+/* --- Flash Messages Alert Styling --- */
+.alert-dismissible .btn-close {
+    padding: 1.25rem;
+}
+
+.alert {
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}

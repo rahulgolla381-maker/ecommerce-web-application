@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Product: {{ product.name }} - ShopEase{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}" class="text-decoration-none text-primary">Home</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('main.dashboard') }}" class="text-decoration-none text-primary">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Edit Product</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border bg-white p-4 p-md-5 mb-5">
+            <h1 class="h2 mb-2 text-dark font-weight-bold"><i class="fa-solid fa-pencil me-2 text-primary" style="color: var(--primary-color) !important;"></i>Edit Product Details</h1>
+            <p class="text-muted mb-4">Modify the selected product details. All changes will be saved to SQLite and update the client storefront immediately.</p>
+            
+            <hr class="mb-4">
+            
+            <form action="{{ url_for('main.edit_product', product_id=product.id) }}" method="POST">
+                <!-- Product Name -->
+                <div class="mb-3">
+                    <label for="name" class="form-label text-dark font-weight-bold">Product Name</label>
+                    <input type="text" name="name" id="name" class="form-control" value="{{ product.name }}" required>
+                </div>
+                
+                <div class="row">
+                    <!-- Price -->
+                    <div class="col-md-6 mb-3">
+                        <label for="price" class="form-label text-dark font-weight-bold">Price ($)</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light">$</span>
+                            <input type="number" name="price" id="price" class="form-control" value="{{ product.price }}" step="0.01" min="0" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Category Select -->
+                    <div class="col-md-6 mb-3">
+                        <label for="category" class="form-label text-dark font-weight-bold">Category</label>
+                        <select name="category" id="category" class="form-select" required>
+                            {% for category in categories %}
+                                <option value="{{ category }}" {% if product.category == category %}selected{% endif %}>{{ category }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Product Image URL -->
+                <div class="mb-3">
+                    <label for="image_url" class="form-label text-dark font-weight-bold">Image URL</label>
+                    <input type="url" name="image_url" id="image_url" class="form-control" value="{{ product.image_url or '' }}">
+                    <div class="form-text text-muted">Enter a direct image URL. Leaving it blank sets the default placeholder image.</div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-4">
+                    <label for="description" class="form-label text-dark font-weight-bold">Product Description</label>
+                    <textarea name="description" id="description" class="form-control" rows="5">{{ product.description or '' }}</textarea>
+                </div>
+                
+                <hr class="my-4">
+                
+                <div class="d-flex gap-3">
+                    <button type="submit" class="btn btn-warning px-4 py-2 font-weight-bold">
+                        <i class="fa-solid fa-circle-check me-2"></i>Save Changes
+                    </button>
+                    <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline-secondary px-4 py-2">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
